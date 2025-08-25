@@ -1,5 +1,33 @@
 # BravoCalls
 
+First attempt at building with an LLM
+
+This app allows a pilot to simulate a flight on the ground and go through all the needed radio calls
+
+
+### Not real yet
+- Assumes you're only flying in the patterns and you divert around controlled airspace
+- Will let you start your approach from any direction. i.e. if you depart an airport and head east, you can still pretend you flew past the eastern airport and still make a westbound approach.
+
+
+## User flow
+- Choose your route
+    - 7s3 (1 lap), 4s9 (3 laps), 7s3 (1 lap)
+- Start your flight, from parking at your home airport back to parking
+
+
+## Components
+
+### Airports Service
+Good 'ol lambda + apigw service.
+
+Stores airport data from FAA sources
+
+
+
+---
+# Default Nx generated readme
+
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.
