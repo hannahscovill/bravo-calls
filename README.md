@@ -1,4 +1,4 @@
-# BravoCalls
+# Bravo Calls
 
 First attempt at building with an LLM
 

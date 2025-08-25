@@ -44,27 +44,21 @@ This funtion allows you to set a max number of pages to scrape at a time so you 
 
 While these are still seperate steps, I guess the events for getting the details would just be a list of airport codes to scrape for. This would effectively allow the batch size to be controlled by the length of the list in our triggering event.
 
-Sample event:
-
+If the directory data were persisted into postgres and this stayed as a two-part process, I'd probably want to see sample events like:
 ```json
 ["00S", "03S", "05S", "12S", "16S", "17S", "1O0", "1S8", "22S", "24S"]
 ```
 
-Just because I have it handy, all of Oregon's events sized at 10 would look like
+But really the events for now will be the whole output of the directory search so we can add to it.
 ```json
-[
-    ["00S", "03S", "05S", "12S", "16S", "17S", "1O0", "1S8", "22S", "24S"],
-    ["25U", "26U", "28U", "2S2", "2S6", "2S7", "35S", "3S4", "3S6", "3S7"],
-    ["3S8", "3S9", "45S", "4S1", "4S2", "4S4", "4S7", "4S9", "56S", "5S0"],
-    ["5S1", "5S2", "5S4", "5S5", "5S6", "61J", "61S", "62S", "64S", "6K5"],
-    ["6S2", "6S4", "6S6", "77S", "7S3", "7S5", "7S9", "8S3", "8S4", "9S3"],
-    ["9S9", "KAST", "KBDN", "KBKE", "KBNO", "KBOK", "KCVO", "KCZK", "KDLS", "KEUG"],
-    ["KGCD", "KHIO", "KHRI", "KJSY", "KLGD", "KLKV", "KLMT", "M50", "KMFR", "KMMV"],
-    ["O29", "O48", "O62", "O68", "KONO", "KONP", "OR8", "OR9", "KOTH", "KPDT"],
-    ["KPDX", "KPFC", "R03", "R33", "KRBG", "KRDM", "KREO", "S03", "S05", "S12"],
-    ["S21", "S30", "S33", "S39", "S45", "S48", "S49", "KSLE", "KSPB", "KTMK"],
-    ["KTTD", "KUAO"]
- ]
+{"Ident(ICAO)": "00S",
+ "City": "MC KENZIE BRIDGE",
+ "State": "OR",
+ "Airport": "MC KENZIE BRIDGE STATE",
+ "NavAid": "",
+ "Chart": "KLAMATH FALLS",
+ "Vol/BackPages": "NW,http://aeronav.faa.gov/afd/07aug2025/NW_rear_07aug2025.pdf",
+ "Airport/NavAid/NoticesListing": "nw_190_07AUG2025,http://aeronav.faa.gov/afd/07aug2025/nw_190_07AUG2025.pdf"}
 ```
 
 <!-- I like using jupyter When web scraping because it makes it easier to test out smaller snippets for different access patterns & string manipulation with bs4. So if you see a stray .ipynb, that's why. -->

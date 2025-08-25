@@ -4,6 +4,7 @@ import json
 import math
 import time
 from datetime import datetime
+from scraping_utils import data_from_soup_table
 
 
 def pagination_from_soup(soup, page_number):
@@ -33,30 +34,6 @@ def soup_from_state_and_page_number(state_code, page_number):
         **metadata
     }
 
-
-def data_from_results_table(results_table):
-    prettified_headers = []
-    airports = []
-    for table_row in results_table.find_all('tr'):
-        airport_tds = []
-        for table_data_cell in table_row.children:
-            match table_data_cell.name:
-                case 'th':
-                    prettified_headers.append(''.join([headerText for headerText in table_data_cell.text.split(
-                    ) if headerText != 'Sort' and headerText != 'Asc']))
-                case 'td':
-                    links = table_data_cell.find_all('a', href=True)
-                    text_with_links = ';'.join(
-                        [f'{d.text},{d['href']}' for d in links])
-                    td_value = ' '.join(table_data_cell.text.split())
-                    airport_tds.append(td_value) if len(
-                        text_with_links) == 0 else airport_tds.append(text_with_links)
-        # skip appending the header row
-        if (len(airport_tds) > 0):
-            airports.append(airport_tds)
-    return [dict(zip(prettified_headers, airport)) for airport in airports]
-
-
 def write_search_results(results_as_json, state_code, page):
     with open(f'airport_directory_{state_code}_{page}_{formatted_date}.json', 'w') as f:
         f.write(json.dumps(results_as_json))
@@ -66,7 +43,7 @@ def write_search_results(results_as_json, state_code, page):
 def save_data_from_soup(soup, page, state_code):
     resultsTable = soup.find(id='resultsTable')
     write_search_results(
-        data_from_results_table(resultsTable), state_code, page)
+        data_from_soup_table(resultsTable), state_code, page)
 
 
 def scrape_it(state_code, starting_page, max_pages_to_scrape):

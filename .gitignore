@@ -48,3 +48,4 @@ error.log
 localDev
 .ipynb_checkpoints
 .venv
+__pycache__

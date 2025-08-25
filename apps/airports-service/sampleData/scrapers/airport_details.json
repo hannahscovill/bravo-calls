@@ -1,0 +1,80 @@
+{
+    "Ident(ICAO)": "05S",
+    "City": "VERNONIA",
+    "State": "OR",
+    "Airport": "VERNONIA MUNI",
+    "NavAid": "",
+    "Chart": "SEATTLE",
+    "Vol/BackPages": "NW,http://aeronav.faa.gov/afd/07aug2025/NW_rear_07aug2025.pdf",
+    "Airport/NavAid/NoticesListing": "nw_218_07AUG2025,http://aeronav.faa.gov/afd/07aug2025/nw_218_07AUG2025.pdf",
+    "runways": [
+        {
+            "number": "09",
+            "recorded_as": "Base",
+            "attributes": {
+                "true_alignment": "116\u00b0",
+                "traffic_pattern": "Right",
+                "markings": "NoneRWY EDGE MKD WITH W MATS.",
+                "latitude": "45-51-13.8949 N",
+                "longitude": "123-14-53.049 W",
+                "elevation": "647 ft.",
+                "runway_end_identifier_lights": "No"
+            }
+        },
+        {
+            "number": "27",
+            "recorded_as": "Reciprocal",
+            "attributes": {
+                "true_alignment": "296\u00b0",
+                "traffic_pattern": "Left",
+                "markings": "NoneRWY EDGE MKD WITH W MATS.",
+                "latitude": "45-51-1.27 N",
+                "longitude": "123-14-15.61 W",
+                "elevation": "650 ft.",
+                "runway_end_identifier_lights": "No"
+            }
+        }
+    ],
+    "weather": [
+        {
+            "ID": "SPB",
+            "Type": "WX ASOS",
+            "Frequency": "135.875 MHz",
+            "Phone": "503-543-6401",
+            "Distance": "16.7 nm",
+            "Remarks": ""
+        },
+        {
+            "ID": "KLS",
+            "Type": "WX AWOS-3PT",
+            "Frequency": "135.075 MHz",
+            "Phone": "360-577-1964",
+            "Distance": "21.5 nm",
+            "Remarks": ""
+        },
+        {
+            "ID": "HIO",
+            "Type": "WX ASOS",
+            "Frequency": "",
+            "Phone": "503-615-4314",
+            "Distance": "21.9 nm",
+            "Remarks": ""
+        },
+        {
+            "ID": "VUO",
+            "Type": "WX ASOS",
+            "Frequency": "135.125 MHz",
+            "Phone": "360-696-1280",
+            "Distance": "28.3 nm",
+            "Remarks": ""
+        },
+        {
+            "ID": "PDX",
+            "Type": "WX ASOS",
+            "Frequency": "",
+            "Phone": "458-212-2405",
+            "Distance": "31.4 nm",
+            "Remarks": ""
+        }
+    ]
+}
